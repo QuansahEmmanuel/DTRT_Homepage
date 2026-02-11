@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DTRT Home Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Main Content CSS  -->
+    <style>
+        :root {
+            --bg-primary: linear-gradient(135deg, #a855f7, #06b6d4);
+            --bg-secondary: #1a1a2e;
+            --bg-card: rgba(22, 22, 44, 0.85);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8d4;
+            --text-muted: #6b6b8a;
+            --accent-primary: #a855f7;
+            --border-primary: rgba(168, 85, 247, 0.2);
+            --shadow-primary: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 25px 50px -12px rgba(168, 85, 247, 0.25);
+            --gradient-primary: linear-gradient(135deg, #a855f7, #06b6d4);
+            --blur-strength: 16px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+            font-family: sans-serif;
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .card-media {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+        }
+
+        .page-wrapper {
+            display: flex;
+            gap: 1rem;
+            /* height: 100vh;  REMOVE THIS */
+            /* overflow: hidden; REMOVE THIS */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        /* Keep scroll hidden only for desktop scroller */
+        #scrollContainer {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Chrome, Edge, Safari */
+        .page-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Force-hide scrollbars completely (fallback) */
+        /* Main content scrollbar hiding - more specific selector */
+        .flex-1.h-full.overflow-y-auto {
+            scrollbar-width: none !important;
+            /* Firefox */
+            -ms-overflow-style: none !important;
+            /* Internet Explorer 10+ */
+        }
+
+        /* Chrome, Safari, Edge */
+        .flex-1.h-full.overflow-y-auto::-webkit-scrollbar {
+            width: 0 !important;
+            height: 0 !important;
+            display: none !important;
+        }
+
+
+        /* Mobile Styling  */
+        .mobileContainer {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: 140px;
+            box-sizing: border-box;
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* Internet Explorer 10+ */
+            height: calc(100vh - 140px);
+            /* Account for top and bottom navbars */
+        }
+
+        /* Webkit scrollbar hiding for mobile container */
+        .mobileContainer::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Main Grid Wrapper */
+        .mobileContainerWrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            justify-items: center;
+            align-items: start;
+            width: 100%;
+            padding: 10px;
+        }
+
+        @media (min-width: 480px) {
+            .mobileContainerWrapper {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+
+        a {
+            color: inherit;
+            -webkit-text-decoration: inherit;
+            text-decoration: inherit;
+            margin: 1%;
+        }
+
+        /* Image Styling */
+        .mobileContainerWrapper img {
+            width: 100%;
+            height: 100%;
+            /* height: 100%; */
+            object-fit: scale-down;
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            box-shadow: var(--shadow-primary);
+            /* background: var(--bg-card); */
+            background: #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mobileContainerWrapper img:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Desktop and Tablet Styling  */
+        .scroller__inner {
+            display: flex;
+
+            flex-direction: column;
+            gap: 16px;
+            padding-bottom: 50px;
+            /* space at the bottom for desktop */
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-primary);
+            border: 1px solid var(--border-primary);
+            min-height: 200px;
+            backdrop-filter: blur(var(--blur-strength));
+            padding: 5px
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-primary);
+            background: rgba(22, 22, 44, 0.95);
+        }
+
+        .card-media::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.05));
+            pointer-events: none;
+            z-index: 1;
+        }
+
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+            position: relative;
+            z-index: 2;
+            /* put image above the overlay */
+            filter: none;
+            /* default: no filter (mobile will remain colored) */
+            transform: none;
+            opacity: 1;
+        }
+
+        .card:hover .card-media img {
+            filter: grayscale(0%);
+            /* back to color */
+            transform: scale(1.05);
+            /* slight zoom for nice effect */
+        }
+
+        @media (min-width: 1025px) {
+            .card-media img {
+                filter: grayscale(100%);
+                /* default gray on desktop */
+            }
+
+            .card:hover .card-media img {
+                filter: grayscale(0%);
+                /* back to color on hover */
+                transform: scale(1.05);
+                /* subtle zoom */
+            }
+        }
+
+        .card-content {
+            padding: 1rem;
+        }
+
+        .card-content h1 {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            margin-bottom: .5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: .7rem;
+        }
+
+        .card-content hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-primary), transparent);
+            margin: 16px 0;
+        }
+
+        .scroller__column {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+
+        }
+
+        .scroller__column::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Navigation Styling with New Colors */
+        .navbar {
+            background: var(--bg-card);
+            border-color: var(--border-primary);
+            backdrop-filter: blur(var(--blur-strength));
+        }
+
+        /* Left Panel Styling */
+        .left-panel {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            border-color: var(--border-primary);
+        }
+
+        .left-panel .nav-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            backdrop-filter: blur(var(--blur-strength));
+        }
+
+        .left-panel a {
+            color: #fff;
+            /* color: var(--text-secondary); */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .left-panel a:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        /* Right Panel Styling */
+        .right-panel {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+            border-color: var(--border-primary);
+        }
+
+        .right-panel h1,
+        .right-panel h3 {
+            color: var(--text-primary);
+        }
+
+        .right-panel p {
+            color: var(--text-secondary);
+        }
+
+        /* Input Styling */
+        .input {
+            background: var(--bg-card);
+            border-color: var(--border-primary);
+            color: var(--text-primary);
+            backdrop-filter: blur(var(--blur-strength));
+        }
+
+        .input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Button Styling */
+        .btn-primary {
+            background: var(--gradient-primary);
+            border: none;
+            color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--gradient-secondary);
+        }
+
+        /* Drawer Styling */
+        .drawer-side .menu {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            color: var(--text-primary);
+        }
+
+        .drawer-side .menu .nav-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            backdrop-filter: blur(var(--blur-strength));
+        }
+
+        .drawer-side .menu a {
+            color: var(--text-secondary);
+        }
+
+        .drawer-side .menu a:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+        }
+
+        /* Chatbot Styling */
+        #chatbotWindow {
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            backdrop-filter: blur(var(--blur-strength));
+        }
+
+        #chatbotWindow .chat-header {
+            background: var(--gradient-primary);
+        }
+
+        #chatMessages {
+            background: transparent;
+        }
+
+        #chatMessages .bg-gray-100 {
+            background: var(--bg-secondary) !important;
+            color: var(--text-secondary);
+        }
+
+        #chatMessages .bg-indigo-100 {
+            background: var(--accent-primary) !important;
+            color: var(--text-primary);
+        }
+
+        #chatInput {
+            background: var(--bg-secondary);
+            border-color: var(--border-primary);
+            color: var(--text-primary);
+        }
+
+        #chatInput::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Main content background */
+        .main-content-bg {
+            background: var(--bg-primary);
+        }
+
+        /* Update news cards in right drawer */
+        .news-card {
+            background: var(--bg-card);
+            border-left-color: var(--accent-primary);
+            backdrop-filter: blur(var(--blur-strength));
+        }
+
+        .news-card h3 {
+            color: var(--accent-primary);
+        }
+
+        .news-card p {
+            color: var(--text-secondary);
+        }
+
+        .news-card span {
+            color: var(--text-muted);
+        }
+    </style>
+
+</head>
+
+<body class="overflow-hidden">
+
+
+    <!-- Top Navigation Bar -->
+    <div class="flex justify-center items-center navbar shadow-sm border-b xl:hidden py-3">
+        <a class="flex justify-center items-cneter bg-white rounded-md">
+            <img src="asset/images/DTRT-Logo.png" alt="logo" class="w-30 h-15" />
+        </a>
+    </div>
+
+    <div class="h-screen flex">
+        <!-- Left Panel -->
+        <div class="w-72 flex flex-col h-full hidden xl:block left-panel border-r">
+            <div class="flex flex-col justify-between p-5 h-full">
+                <!-- Logo -->
+                <div class="flex justify-center mb-5 flex-shrink-0">
+                    <div class="rounded-md w-full bg-white p-2 text-center text-sm font-bold">
+                        <img src="asset/images/DTRT-Logo.png" alt="company logo" />
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="flex flex-col gap-6 p-6 nav-section rounded-xl shadow-sm w-full flex-1 min-h-0">
+                    <div class="overflow-y-auto flex-1">
+                        <!-- Section 1 - Company Info -->
+                        <div class="mb-6">
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Company
+                            </h4>
+                            <ul class="space-y-1">
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        DTRT Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        Organizational Structure
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        Career Path
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        DTRT Website
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        Company Policy
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 2 - Media -->
+                        <div class="mb-6">
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Media
+                            </h4>
+                            <ul class="space-y-1">
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-emerald-500">
+                                        Photo Gallery
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-emerald-500">
+                                        Video Gallery
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 3 - Documentation -->
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">
+                                Documentation</h4>
+                            <ul class="space-y-1">
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-purple-500">
+                                        SOP
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-purple-500">
+                                        User Manual
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-purple-500">
+                                        Suggestions
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Version / Footer -->
+                <div class="mt-6 pt-4 border-t border-gray-600">
+                    <p class="text-xs text-gray-400 text-center">Developed By DTRT MIS Team</p>
+                    <p class="text-xs text-gray-400 text-center">&</p>
+                    <p class="text-xs text-gray-400 text-center">Middle Code</p>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-6 md:p-8 h-full main-content-bg relative">
+            <div class="max-w-7xl mx-auto relative">
+                <main class="page-wrapper">
+                    <!-- content will be injected here -->
+                    <!-- Developed by Middle Code -->
+
+                    <!-- Mobile Content Area  -->
+                    <div class="mobileContainer h-[90%] hidden" id="mainContainer">
+                        <!-- Will be filled by JS Mobile  -->
+                    </div>
+
+                    <!-- Desktop/Tablet infinite scroll -->
+                    <div id="scrollContainer" class="hidden h-screen overflow-hidden">
+                        <div class="scroller flex gap-4 h-full justify-center px-4 "></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+
+
+
+        <!-- Right Panel -->
+        <div class="w-72 flex flex-col h-full hidden xl:block right-panel border-l">
+            <div class="p-6 h-full flex flex-col">
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-bold">Welcome to</h3>
+                    <h1
+                        class="text-2xl font-extrabold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                        Dignity DTRT Intranet</h1>
+                </div>
+
+                <!-- Developed by Middle Code -->
+                <!-- Search input (right panel) -->
+                <div class="mb-6">
+                    <label class="input input-bordered input-sm w-full flex items-center gap-2 shadow-sm">
+                        <svg class="h-4 w-4 opacity-60" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <input id="searchInput" type="text" class="grow bg-transparent text-white"
+                            placeholder="Search applications..." />
+                    </label>
+                </div>
+
+
+                <!-- News Button -->
+                <div class="mb-8">
+                    <button class="btn btn-primary btn-sm w-full shadow-md">View Latest News</button>
+                </div>
+
+                <!-- Spacer -->
+                <div class="flex-1"></div>
+
+                <!-- Chat Bot -->
+                <!-- Chat Button -->
+                <div class="nav-item cursor-pointer flex flex-col items-center px-3 py-2" onclick="openChatModal()">
+                    <div class="avatar relative" id="chatbotIcon">
+                        <div class="w-10 rounded-full ring ring-indigo-300 ring-offset-2">
+                            <img src="asset/images/chat-bot.jpg" alt="Chat Bot" class="object-cover" />
+                        </div>
+                        <!-- Notification dot -->
+                        <span id="chatNotificationDot" style="display:none; position:absolute; top:0; right:0; width:10px; height:10px;
+                 background:red; border-radius:50%; border:2px solid white;">
+                        </span>
+                    </div>
+                    <span class="text-xs font-medium mt-1">Chat</span>
+                </div>
+
+                <!-- ✅ Fullscreen Chat Modal -->
+                <!-- Developed by Middle Code -->
+                <div id="chatModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.6); z-index:9999;
+            overflow:auto; align-items:center; justify-content:center;">
+
+                    <div id="chatContent" style="background:#fff; width:98%; height:90%; max-width:1200px; max-height:90%;
+               border-radius:12px; overflow:hidden; position:relative;">
+
+                        <iframe id="chatFrame" src="" width="100%" height="100%" frameborder="0"
+                            style="display:none;"></iframe>
+
+                        <div id="chatPreview"
+                            style="display:none; color:white; padding:10px; font-size:14px; cursor:pointer;"
+                            onclick="restoreChatModal()">
+                            💬 Chatbot: <span id="chatPreviewText">No new messages</span>
+                        </div>
+
+                        <div id="chatControls" style="position:absolute; top:10px; right:10px; display:none; gap:5px;">
+                            <button onclick="minimizeChatModal()" style="background:#4CAF50; color:#fff; border:none; border-radius:50%;
+                            width:35px; height:35px; font-size:18px; font-weight:bold; cursor:pointer;">-</button>
+                            <button onclick="closeChatModal()" style="background:#f44336; color:#fff; border:none; border-radius:50%;
+                            width:35px; height:35px; font-size:18px; font-weight:bold; cursor:pointer;">×</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (Visible up to 1024px, hidden after 1280px) -->
+    <!-- Developed by Middle Code -->
+    <div class="navbar absolute bottom-0 left-0 right-0 z-50 border-t shadow-lg xl:hidden">
+        <div class="navbar-start">
+            <div class="nav-item cursor-pointer flex flex-col items-center px-3 py-2" onclick="openLeftNav()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+                <span class="text-xs font-medium mt-1">Menu</span>
+            </div>
+        </div>
+        <div class="navbar-center">
+            <div class="nav-item cursor-pointer flex flex-col items-center px-3 py-2" onclick="toggleChatbot()">
+                <div class="avatar">
+                    <div class="w-10 rounded-full ring ring-indigo-300 ring-offset-2">
+                        <img src="asset/images/chat-bot.jpg" alt="Chat Bot" class="object-cover" />
+                    </div>
+                </div>
+                <span class="text-xs font-medium mt-1">Chat</span>
+            </div>
+        </div>
+        <div class="navbar-end">
+            <div class="nav-item cursor-pointer flex flex-col items-center px-3 py-2" onclick="rightLeftNav()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                </svg>
+                <span class="text-xs font-medium mt-1">News</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Left Drawer -->
+    <div class="drawer z-[60]">
+        <input id="my-drawer-left" type="checkbox" class="drawer-toggle" />
+        <div class="drawer-side">
+            <label for="my-drawer-left" aria-label="close sidebar" class="drawer-overlay"></label>
+            <div class="menu min-h-full w-80 p-6 shadow-2xl">
+                <!-- Navigation -->
+                <nav class="flex flex-col gap-6 p-6 nav-section rounded-xl shadow-sm w-full flex-1 min-h-0">
+                    <div class="overflow-y-auto flex-1">
+                        <!-- Section 1 - Company Info -->
+                        <!-- Developed by Middle Code -->
+                        <div class="mb-6">
+                            <div class="flex justify-between">
+                                <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">
+                                    Company</h4>
+                                <div onclick="openLeftNav()">
+                                    <button class="text-white">X</button>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-1">
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        DTRT Profile
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        Organizational Structure
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        Career Path
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        DTRT Website
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-blue-500">
+                                        Company Policy
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 2 - Media -->
+                        <div class="mb-6">
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Media
+                            </h4>
+                            <ul class="space-y-1">
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-emerald-500">
+                                        Photo Gallery
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-emerald-500">
+                                        Video Gallery
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 3 - Documentation -->
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">
+                                Documentation</h4>
+                            <ul class="space-y-1">
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-purple-500">
+                                        SOP
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-purple-500">
+                                        User Manual
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#"
+                                        class="block px-4 py-3 text-left rounded-lg transition-all duration-300 font-medium text-sm border-l-2 border-transparent hover:border-purple-500">
+                                        Suggestions
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Version / Footer -->
+                <div class="mt-6 pt-4 border-t border-gray-600">
+                    <p class="text-xs text-gray-400 text-center">Developed By DTRT MIS Team</p>
+                    <p class="text-xs text-gray-400 text-center">&</p>
+                    <p class="text-xs text-gray-400 text-center">Middle Code</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Drawer -->
+    <div class="drawer drawer-end z-[60]">
+        <input id="my-drawer-right" type="checkbox" class="drawer-toggle" />
+        <div class="drawer-side">
+            <label for="my-drawer-right" aria-label="close sidebar" class="drawer-overlay"></label>
+            <div class="menu min-h-full w-80 p-6 shadow-2xl"
+                style="background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));">
+                <div class="mb-8">
+                    <div class="flex justify-between">
+                        <h2 class="text-2xl font-bold text-blue-300 mb-2">Latest Updates</h2>
+                        <div onclick="rightLeftNav()">
+                            <button class="text-white">X</button>
+                        </div>
+                    </div>
+                    <div class="h-1 w-16 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-full"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="news-card p-4 rounded-lg shadow-sm border-l-4">
+                        <h3 class="font-semibold">System Update</h3>
+                        <p class="text-sm mt-1">New features added to HR System</p>
+                        <span class="text-xs">2 hours ago</span>
+                    </div>
+                    <div class="news-card p-4 rounded-lg shadow-sm border-l-4"
+                        style="border-left-color: var(--accent-tertiary);">
+                        <h3 class="font-semibold" style="color: var(--accent-tertiary);">Performance</h3>
+                        <p class="text-sm mt-1">Shopfloor efficiency improved by 15%</p>
+                        <span class="text-xs">5 hours ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Popup -->
+    <div id="chatbotWindow"
+        class="fixed bottom-30 right-5 w-80 h-96 rounded-xl shadow-xl border hidden flex flex-col overflow-hidden z-[70]">
+        <!-- Header -->
+        <div class="chat-header text-white px-4 py-2 flex justify-between items-center">
+            <h3 class="font-semibold">DTRT AI Assistant</h3>
+            <button onclick="toggleChatbot()" class="text-white font-bold">X</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chatMessages" class="flex-1 p-3 space-y-2 overflow-y-auto text-sm">
+            <div class="bg-gray-100 p-2 rounded-lg self-start max-w-[75%]">Hello 👋 I'm your assistant!</div>
+            <div class="bg-indigo-100 p-2 rounded-lg self-end max-w-[75%]">Hi there, can you help me?</div>
+        </div>
+        <!-- Input -->
+        <div class="p-2 border-t bg-gray-50 flex gap-2">
+            <input id="chatInput" type="text" placeholder="Type a message..."
+                class="flex-1 border rounded-lg px-3 py-1 text-sm focus:outline-none focus:ring focus:ring-indigo-300">
+            <button onclick="sendMessage()" class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm">Send</button>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <!-- ✅ Fullscreen Chat Modal -->
+
+
+    <!-- Main Content functionality  -->
+    <script>
+        // -------------------------------
+        // Config
+        // -------------------------------
+        const settings = {
+            breakpoints: { mobile: 320, tablet: 1024 }, // show mobile/tablet layout up to 1024px
+        };
+
+
+        // -------------------------------
+        // Menu Items (cards)
+        // -------------------------------
+        const cardItems = [
+            {
+                name: "ShopFloor System Management",
+                description: "Manages all production processess",
+                image: "asset/images/ShopFloor.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://dtrtsystems.ddns.net/shopfloor/public/login"
+            },
+            {
+                name: "HR System (LIVE)",
+                description: "Manages all production processess",
+                image: "asset/images/HRsys.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://dtrtghana.frappe.cloud/login"
+            },
+            {
+                name: "InforNexus",
+                description: "Manages all production processess",
+                image: "asset/images/InforNexus.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: ""
+            },
+            {
+                name: "SanMar Cloud Drive",
+                description: "Manages all production processess",
+                image: "asset/images/SanmerCloudDrive.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://sanmarcloud.sharepoint.com/"
+            },
+            {
+                name: "Suggestion",
+                description: "Manages all production processess",
+                image: "asset/images/Suggestion.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: ""
+            },
+            {
+                name: "Line Balancing",
+                description: "Manages all production processess",
+                image: "asset/images/LineBalancing.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "http://dtrtsystems.ddns.net:8085/line_balancing/index.php/login"
+            },
+            {
+                name: "User Manual",
+                description: "View any system user manual",
+                image: "asset/images/UserManual.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://dtrtsystems.ddns.net/shopfloor/public/login"
+            },
+            {
+                name: "Office 365",
+                description: "Manages all production processess",
+                image: "asset/images/Office365.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://login.microsoftonline.com/"
+            },
+            {
+                name: "Purchase Requisition System",
+                description: "Manages all production processess",
+                image: "asset/images/PurchaseRequisitionSystem.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "http://reaap.ddns.net:8011/pmcs/index.php/login"
+            },
+            {
+                name: "Fixed Assets",
+                description: "Manages all production processess",
+                image: "asset/images/FixedAsset.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "http://dtrtsystems.ddns.net:8085/inventory/index.php/login"
+            },
+            {
+                name: "SOP",
+                description: "Manages all production processess",
+                image: "asset/images/SOP.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://dtrtsystems.ddns.net/shopfloor/public/login"
+            },
+            {
+                name: "WFX - LIVE",
+                description: "Manages all production processess",
+                image: "asset/images/WFX-Live.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://dtrt.worldfashionexchange.com/"
+            },
+            {
+                name: "WFX - TEST",
+                description: "Manages all production processess",
+                image: "asset/images/WFX-Test.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://dtrttest.worldfashionexchange.com/"
+            },
+            {
+                name: "WFX - Help Desk",
+                description: "Manages all production processess",
+                image: "asset/images/WFX-HelpDesk.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://helpdesk.worldfashionexchange.com/"
+            },
+            {
+                name: "INH - GROZ-BECKERT",
+                description: "Manages all production processess",
+                image: "asset/images/INH.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "https://inh-portal.groz-beckert.com/"
+            },
+            {
+                name: "Archives",
+                description: "Manages all production processess",
+                image: "asset/images/Archives.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "http://dtrtsystems.ddns.net:8085/home/upload4.php"
+            },
+            {
+                name: "System Help Desk",
+                description: "Manages all production processess",
+                image: "asset/images/SystemHelpDesk.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "http://reaap.ddns.net:8019/pmcs/index.php/signin"
+            },
+            {
+                name: "Report Builder",
+                description: "Manages all production processess",
+                image: "asset/images/ReportBuilder.jpg",
+                video: "asset/videos/ShopfloorVideo.mp4",
+                link: "http://3.69.193.229/reports_reportmodel"
+            }
+        ]
+
+
+        // -------------------------------
+        // Render a single card (desktop)
+        // -------------------------------
+        const renderCard = (item) => `
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer">
+                            <div class="card">
+                                <div class="card-media">
+                                    <img src="${item.image}" alt="${item.name}" />
+                                </div>
+                                <div class="card-content">
+                                    <h1>${item.name}</h1>
+                                    <hr>
+                                    <p>${item.description}</p>
+                                </div>
+                            </div>
+                        </a>
+                    `;
+
+
+        // -------------------------------
+        // Utility: split array into chunks
+        // -------------------------------
+        function chunkArray(arr, n) {
+            return arr.reduce((acc, item, i) => {
+                const idx = i % n;
+                acc[idx] = acc[idx] || [];
+                acc[idx].push(item);
+                return acc;
+            }, []);
+        }
+
+        // -------------------------------
+        // Render filtered cards
+        // -------------------------------
+        function renderFilteredCards(filterText = "") {
+            const screenWidth = window.innerWidth;
+            const filtered = cardItems.filter(item =>
+                item.name.toLowerCase().includes(filterText.toLowerCase()) ||
+                item.description.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            // Mobile + Tablet layout (image grid)
+            if (screenWidth <= settings.breakpoints.tablet) {
+                document.querySelector(".mobileContainer").classList.remove("hidden");
+                document.getElementById("scrollContainer").classList.add("hidden");
+
+                const mainContainer = document.getElementById("mainContainer");
+                const gridHTML = `
+                <div class="mobileContainerWrapper">
+                    ${filtered.map(item => `
+                        <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="block">
+                            <img src="${item.image}" alt="${item.name}" />
+                        </a>
+                    `).join('')}
+                </div>
+            `;
+                mainContainer.innerHTML = gridHTML;
+            }
+            // Desktop layout (infinite scroll cards)
+            else {
+                const scrollContainer = document.getElementById("scrollContainer");
+                const scroller = scrollContainer.querySelector(".scroller");
+                scroller.innerHTML = "";
+                scrollContainer.classList.remove("hidden");
+
+                document.querySelector(".mobileContainer").classList.add("hidden");
+
+                const cols = 4; // desktop fixed 4 columns
+                const chunks = chunkArray(filtered, cols);
+
+                chunks.forEach(chunk => {
+                    const col = document.createElement("div");
+                    col.className = "scroller__column overflow-y-auto flex-1";
+                    col.innerHTML = `
+                    <div class="scroller__inner flex flex-col gap-4">
+                        ${chunk.map(renderCard).join("")}
+                    </div>`;
+                    scroller.appendChild(col);
+                });
+            }
+        }
+
+        // -------------------------------
+        // Main Container Switcher
+        // -------------------------------
+        function renderBasedOnScreenSize(filterText = "") {
+            renderFilteredCards(filterText);
+        }
+
+        // -------------------------------
+        // Hook search input
+        // -------------------------------
+        document.getElementById("searchInput")
+            .addEventListener("input", e => renderBasedOnScreenSize(e.target.value));
+
+        // -------------------------------
+        // Initial render
+        // -------------------------------
+        renderBasedOnScreenSize();
+        window.addEventListener("resize", () =>
+            renderBasedOnScreenSize(document.getElementById("searchInput").value)
+        );
+    </script>
+
+
+    <!-- Navbar functionality  -->
+    <script>
+        const openLeftNav = () => {
+            const drawer = document.getElementById("my-drawer-left");
+            drawer.checked = !drawer.checked;
+        }
+
+        const rightLeftNav = () => {
+            const drawer = document.getElementById("my-drawer-right");
+            drawer.checked = !drawer.checked;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.stagger-animation');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+
+    <!-- Chatbot functionality  -->
+    <script>
+        function toggleChatbot() {
+            const chatbot = document.getElementById("chatbotWindow");
+            chatbot.classList.toggle("hidden");
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chatInput");
+            const messages = document.getElementById("chatMessages");
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Add user message
+            const userMsg = document.createElement("div");
+            userMsg.className = "bg-indigo-100 p-2 rounded-lg self-end max-w-[75%]";
+            userMsg.textContent = text;
+            messages.appendChild(userMsg);
+
+            // Dummy reply
+            const botMsg = document.createElement("div");
+            botMsg.className = "bg-gray-100 p-2 rounded-lg self-start max-w-[75%]";
+            botMsg.textContent = "Hi, I'm Middle Code. I'm currently working on the ChatBot.";
+            setTimeout(() => {
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }, 600);
+
+            input.value = "";
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+
+
+        //         function openChatModal() {
+        //   const modal = document.getElementById('chatModal');
+        //   const iframe = document.getElementById('chatFrame');
+        //   iframe.src = "http://192.168.0.183:5176/"; // 👈 your chatbot page
+        //   modal.style.display = "flex";
+        // }
+
+        // function closeChatModal() {
+        //   const modal = document.getElementById('chatModal');
+        //   const iframe = document.getElementById('chatFrame');
+        //   iframe.src = ""; // stop loading when closed
+        //   modal.style.display = "none";
+        // }
+
+    </script>
+
+
+
+
+
+
+    <script>
+        let chatLoaded = false;
+        const CHAT_URL = "http://192.168.0.183:5173/"; // Define URL once
+
+        // Helper to get elements and prevent repetitive lookups
+        const getElements = () => ({
+            modal: document.getElementById('chatModal'),
+            iframe: document.getElementById('chatFrame'),
+            content: document.getElementById('chatContent'),
+            controls: document.getElementById('chatControls'),
+            preview: document.getElementById('chatPreview'),
+            previewText: document.getElementById('chatPreviewText'),
+            dot: document.getElementById('chatNotificationDot')
+        });
+
+
+        // --- Open Full Chat (Initial Load/Restore) ---
+        function openChatModal() {
+            const { modal, iframe, content, controls, preview, dot } = getElements();
+
+            // ⭐ CRITICAL FIX: Only set the source on the very first load.
+            if (!chatLoaded) {
+                iframe.src = CHAT_URL;
+                chatLoaded = true;
+            }
+
+            // Apply full-screen styles
+            modal.style.display = "flex";
+            modal.style.position = "fixed";
+            modal.style.top = "0";
+            modal.style.left = "0";
+            modal.style.width = "100%";
+            modal.style.height = "100%";
+            modal.style.background = "rgba(0,0,0,0.6)";
+            modal.style.alignItems = "center";
+            modal.style.justifyContent = "center";
+
+            content.style.width = "98%";
+            content.style.height = "90%";
+            content.style.background = "#fff"; // Restore content background
+
+            iframe.style.display = "block"; // Show iframe (Restores chat state)
+            controls.style.display = "flex"; // Show controls
+            preview.style.display = "none"; // Hide preview
+            dot.style.display = "none"; // Hide notification dot
+        }
+
+        // --- Minimize Chat ---
+        function minimizeChatModal() {
+            const { modal, iframe, content, controls, preview, dot, previewText } = getElements();
+
+            // Apply minimized styles
+            modal.style.background = "transparent";
+            modal.style.width = "280px";
+            modal.style.height = "70px";
+            modal.style.top = "auto";
+            modal.style.bottom = "20px";
+            modal.style.right = "20px";
+            modal.style.left = "auto";
+            modal.style.display = "block";
+            modal.style.position = "fixed";
+            modal.style.borderRadius = "12px";
+            modal.style.overflow = "hidden";
+            modal.style.alignItems = "initial"; // Reset alignment
+            modal.style.justifyContent = "initial"; // Reset alignment
+
+            // Hide iframe and controls
+            iframe.style.display = "none";
+            controls.style.display = "none";
+
+            // Adjust content container for preview
+            content.style.width = "100%";
+            content.style.height = "100%";
+            content.style.background = "#4CAF50";
+
+            // Show preview element
+            preview.style.display = "block";
+
+            // Ensure preview text is initialized if necessary
+            if (previewText.textContent === 'No new messages' || previewText.textContent === 'Start a new chat') {
+                previewText.textContent = 'Chat is minimized';
+            }
+
+            dot.style.display = "block"; // Show notification dot
+        }
+
+        // --- Restore Full Chat ---
+        function restoreChatModal() {
+            // ⭐ CRITICAL FIX: Now just call openChatModal to restore styles and visibility
+            openChatModal();
+        }
+
+        // --- Close Chat ---
+        function closeChatModal() {
+            const { modal, iframe, dot } = getElements();
+
+            // This is still okay, as clearing the src and display=none prevents resource usage.
+            iframe.src = "";
+            chatLoaded = false; // Reset the flag so it reloads on next open
+
+            modal.style.display = "none";
+            dot.style.display = "none";
+        }
+
+        // --- 🧠 Listen for chatbot messages via postMessage ---
+        window.addEventListener("message", (event) => {
+            if (!event.data || typeof event.data !== "object") return;
+            if (event.data.type === "chatbot_message") {
+                const { previewText, modal, dot } = getElements();
+                if (previewText) {
+                    previewText.textContent = event.data.text.length > 40
+                        ? event.data.text.slice(0, 40) + "..."
+                        : event.data.text;
+                }
+                // Only show dot if the modal is NOT currently open in full view
+                if (modal.style.display === "block" || modal.style.display === "none") {
+                    dot.style.display = "block";
+                }
+            }
+        });
+    </script>
+
+
+
+    <!-- ✅ JS -->
+    <script>
+
+    </script>
+
+
+
+
+</body>
+
+</html>
